@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek Trader AI - نظام التداول الاحترافي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="cyber-header">
+            <div class="logo">
+                <h1>DEEPSEEK TRADER AI</h1>
+                <p>نظام تحليل وتوقع الفوركس المحترف</p>
+            </div>
+            <div class="api-status">
+                <span id="apiStatus">جاري الاتصال بـ Twelve Data API...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Currency Pair Selection -->
+            <section class="selection-panel">
+                <div class="panel-header">
+                    <h2>اختيار زوج العملات</h2>
+                </div>
+                <div class="pair-selector">
+                    <select id="currencyPair">
+                        <option value="">اختر زوج العملات</option>
+                        <optgroup label="الأزواج الرئيسية">
+                            <option value="EUR/USD">EUR/USD</option>
+                            <option value="GBP/USD">GBP/USD</option>
+                            <option value="USD/JPY">USD/JPY</option>
+                            <option value="AUD/USD">AUD/USD</option>
+                            <option value="USD/CAD">USD/CAD</option>
+                            <option value="USD/CHF">USD/CHF</option>
+                        </optgroup>
+                        <optgroup label="الأزواج الثانوية">
+                            <option value="AUD/CAD">AUD/CAD</option>
+                            <option value="AUD/CHF">AUD/CHF</option>
+                            <option value="AUD/JPY">AUD/JPY</option>
+                            <option value="CAD/CHF">CAD/CHF</option>
+                            <option value="CAD/JPY">CAD/JPY</option>
+                            <option value="CHF/JPY">CHF/JPY</option>
+                            <option value="EUR/AUD">EUR/AUD</option>
+                            <option value="EUR/CAD">EUR/CAD</option>
+                            <option value="EUR/CHF">EUR/CHF</option>
+                            <option value="EUR/GBP">EUR/GBP</option>
+                            <option value="EUR/JPY">EUR/JPY</option>
+                            <option value="GBP/AUD">GBP/AUD</option>
+                            <option value="GBP/CAD">GBP/CAD</option>
+                            <option value="GBP/CHF">GBP/CHF</option>
+                            <option value="GBP/JPY">GBP/JPY</option>
+                            <option value="XAU/USD">XAU/USD</option>
+                        </optgroup>
+                        <optgroup label="الأزواج النادرة">
+                            <option value="USD/BRL">USD/BRL</option>
+                            <option value="USD/MXN">USD/MXN</option>
+                            <option value="USD/DZR">USD/DZR</option>
+                            <option value="USD/PKR">USD/PKR</option>
+                            <option value="USD/ARS">USD/ARS</option>
+                            <option value="USD/INR">USD/INR</option>
+                            <option value="UST/TRY">UST/TRY</option>
+                        </optgroup>
+                        <optgroup label="الأسهم">
+                            <option value="TSLA">Tesla</option>
+                            <option value="AAPL">Apple</option>
+                            <option value="META">Facebook</option>
+                            <option value="AMZN">Amazon</option>
+                            <option value="INTC">Intel</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="timeframe-selector">
+                    <h3>الأطر الزمنية</h3>
+                    <div class="timeframe-buttons">
+                        <button class="time-btn active" data-timeframe="1M">1 دقيقة</button>
+                        <button class="time-btn" data-timeframe="5M">5 دقائق</button>
+                        <button class="time-btn" data-timeframe="15M">15 دقيقة</button>
+                        <button class="time-btn" data-timeframe="30M">30 دقيقة</button>
+                        <button class="time-btn" data-timeframe="45M">45 دقيقة</button>
+                        <button class="time-btn" data-timeframe="1H">1 ساعة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Area -->
+            <section class="chart-section">
+                <div class="panel-header">
+                    <h2>تحليل الأسعار والتوقعات</h2>
+                    <div class="last-updated">آخر تحديث: <span id="lastUpdated">--:--:--</span></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="prediction-box">
+                    <h3>توقع الذكاء الاصطناعي</h3>
+                    <div id="aiPrediction" class="prediction-content">
+                        <p>يرجى اختيار زوج عملات لإظهار التحليل والتوقعات</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Analysis -->
+            <section class="analysis-section">
+                <div class="panel-header">
+                    <h2>التحليل الفني</h2>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-card">
+                        <h4>المتوسط المتحرك الأسي (EMA)</h4>
+                        <div id="emaValues" class="indicator-values">-- / --</div>
+                        <div id="emaSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>مؤشر القوة النسبية (RSI)</h4>
+                        <div id="rsiValue" class="indicator-values">--</div>
+                        <div id="rsiSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>مؤشر ستوكاستيك</h4>
+                        <div id="stochValue" class="indicator-values">-- / --</div>
+                        <div id="stochSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>مدى المتوسط الحقيقي (ATR)</h4>
+                        <div id="atrValue" class="indicator-values">--</div>
+                        <div id="atrSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>مؤشر اتجاه المتوسط (ADX)</h4>
+                        <div id="adxValue" class="indicator-values">--</div>
+                        <div id="adxSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>مناطق الطلب والعرض</h4>
+                        <div id="supplyDemand" class="indicator-values">-- / --</div>
+                        <div id="sdSignal" class="signal">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Liquidity Points -->
+            <section class="liquidity-section">
+                <div class="panel-header">
+                    <h2>نقاط السيولة الرئيسية</h2>
+                </div>
+                <div class="liquidity-points">
+                    <ul id="liquidityList">
+                        <li>لا توجد نقاط سيولة متوفرة حالياً</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Candlestick Patterns -->
+            <section class="patterns-section">
+                <div class="panel-header">
+                    <h2>سلوك الشموع اليابانية</h2>
+                </div>
+                <div class="patterns-container">
+                    <div id="candlePatterns" class="patterns-list">
+                        <p>لا توجد أنماط شموع يابانية مكتشفة حالياً</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer with API Settings -->
+        <footer class="cyber-footer">
+            <div class="api-settings">
+                <label for="apiKey">مفتاح Twelve Data API:</label>
+                <input type="password" id="apiKey" placeholder="أدخل مفتاح API هنا">
+                <button id="saveApiKey">حفظ المفتاح</button>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 DeepSeek Trader AI - جميع الحقوق محفوظة</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

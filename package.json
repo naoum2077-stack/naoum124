@@ -1,0 +1,46 @@
+{
+  "name": "deepseek-trader-ai",
+  "version": "1.0.0",
+  "description": "نظام تحليل وتوقع الفوركس المحترف باستخدام الذكاء الاصطناعي",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "electron-builder",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "forex",
+    "trading",
+    "ai",
+    "technical-analysis",
+    "twelvedata",
+    "cyberpunk"
+  ],
+  "author": "DeepSeek Trader AI",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^3.9.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "electron": "^21.4.4",
+    "electron-builder": "^23.6.0",
+    "nodemon": "^2.0.20"
+  },
+  "build": {
+    "appId": "com.deepseek.trader.ai",
+    "productName": "DeepSeek Trader AI",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
